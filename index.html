@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMA BEC</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#191919;border-bottom:2px solid #d71920}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:#e31b23}
+.sub{color:#999;font-size:12px;margin-top:5px}
+main{padding:18px}
+.card{background:#202020;border:1px solid #333;border-radius:15px;padding:18px;margin-bottom:15px}
+.balance{font-size:13px;color:#aaa}
+.amount{font-size:30px;font-weight:bold;color:#e31b23;margin-top:8px}
+h3{margin:5px 0 15px}
+button{background:#d71920;color:white;border:0;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191919;display:flex;justify-content:space-around;padding:13px 3px;border-top:1px solid #333}
+nav button{background:none;color:#aaa;width:auto;margin:0;padding:8px;font-size:12px}
+nav button.active{color:#ef252b}
+.page{display:none}
+.page.active{display:block}
+.fight{background:#202020;border-radius:13px;padding:16px;margin-bottom:12px;border:1px solid #333}
+.fighters{font-size:17px;font-weight:bold;text-align:center;margin:18px 0}
+.muted{color:#999;font-size:12px}
+footer{height:75px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">MMA <span>BEC</span></div>
+ <div class="sub">ТВОЯ ЛИГА MMA</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="card">
+  <div class="balance">МОЙ БАЛАНС</div>
+  <div class="amount">BECOIN</div>
+  <div class="muted">Виртуальные игровые баллы</div>
+ </div>
+ <div class="card">
+  <h3>🥊 Добро пожаловать в MMA BEC</h3>
+  <p class="muted">Делай прогнозы, следи за боями и поднимайся в рейтинге лиги!</p>
+ </div>
+</section>
+
+<section id="fights" class="page">
+ <h3>🥊 Прогнозы</h3>
+ <div class="fight">
+  <div class="muted">ПРЕДСТОЯЩИЙ БОЙ</div>
+  <div class="fighters">Боец 1 🆚 Боец 2</div>
+  <div class="muted">Бои появятся после подключения базы MMA BEC</div>
+ </div>
+</section>
+
+<section id="bets" class="page">
+ <h3>📊 Мои прогнозы</h3>
+ <div class="card muted">Здесь будут отображаться твои прогнозы.</div>
+</section>
+
+<section id="rating" class="page">
+ <h3>🏆 Рейтинг</h3>
+ <div class="card muted">Здесь появится таблица участников MMA BEC.</div>
+</section>
+
+<section id="profile" class="page">
+ <h3>👤 Профиль</h3>
+ <div class="card muted">Здесь будет твоя статистика и история.</div>
+</section>
+<footer></footer>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠 Главная</button>
+ <button onclick="showPage('fights',this)">🥊 Бои</button>
+ <button onclick="showPage('bets',this)">📊 Прогнозы</button>
+ <button onclick="showPage('rating',this)">🏆 Рейтинг</button>
+ <button onclick="showPage('profile',this)">👤 Профиль</button>
+</nav>
+
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+</script>
+</body>
+</html>
